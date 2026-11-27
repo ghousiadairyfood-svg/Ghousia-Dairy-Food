@@ -29,27 +29,40 @@ export function cartPriceText(row: ReturnType<typeof getCartOrderSummary>["rows"
 export function buildOrderMessage(items: CartItem[]) {
   if (!items.length) return "";
   const { rows, knownTotal, hasUnpriced } = getCartOrderSummary(items);
+  const date = new Date().toLocaleDateString("en-PK", { day: "numeric", month: "long", year: "numeric" });
   return [
-    `*Welcome to Ghousia Dairy Food* 🌿`,
+    `Assalam-o-Alaikum! 🌿`,
     ``,
-    `Assalam-o-Alaikum! Mujhe yeh order chahiye:`,
+    `I would like to place an order from *Ghousia Dairy Food*.`,
     ``,
+    `━━━━━━━━━━━━━━━━━━`,
+    `🛒 *MY ORDER*`,
+    `━━━━━━━━━━━━━━━━━━`,
     ...rows.map((r, idx) => {
-      const unit = r.p?.unit ? ` (${r.p.unit})` : "";
-      const price = r.price != null ? ` — ${formatPKR(r.price)}${unit}` : "";
-      return `${idx + 1}. ${r.i.name} × ${r.i.qty}${price}`;
+      const unit = r.p?.unit ? ` / ${r.p.unit}` : "";
+      const lineTotal = r.subtotal != null && r.qty > 1 ? `  ➜ ${formatPKR(r.subtotal)}` : "";
+      const price = r.price != null ? `  @${formatPKR(r.price)}${unit}${lineTotal}` : "";
+      return `${idx + 1}. *${r.i.name}* × ${r.i.qty}${price}`;
     }),
     ``,
     knownTotal > 0
-      ? `Estimated Total: ${formatPKR(knownTotal)}${hasUnpriced ? " + (kuch items confirm hongi)" : ""}`
-      : `Kindly total amount bata dein.`,
+      ? `💰 *Estimated Total:* ${formatPKR(knownTotal)}${hasUnpriced ? "\n   _(some items to be confirmed)_" : ""}`
+      : `💰 Kindly confirm the total amount.`,
     ``,
-    `📍 Address / Delivery details yahan likhein:`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📋 *DELIVERY DETAILS*`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📍 Address:`,
+    `📞 Contact Number:`,
+    `🕐 Preferred Time:`,
     ``,
-    `—`,
-    `Agar aap apni marzi se order tayyar karwana chahte hain — koi cheez customize karni ho, quantity change karni ho, ya koi khas request ho — toh seedha is message par bata dein ya call kar lein. Hum khushi se madad karein ge. 😊`,
+    `📅 Order Date: ${date}`,
     ``,
-    `Thank you for choosing Ghousia Dairy Food. We look forward to serving you! 🙏`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `If you have any special requests — custom quantity, gift packing, or any changes — please let me know. I look forward to hearing from you! 😊`,
+    ``,
+    `*Ghousia Dairy Food* | Pure Dairy · Fresh Mithai · Quality Bakers`,
+    `📞 0322-7302121 | Suraj Kund Road, Pull Thokar, Multan`,
   ].join("\n");
 }
 

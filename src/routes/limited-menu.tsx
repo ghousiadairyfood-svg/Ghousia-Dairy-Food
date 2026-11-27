@@ -62,19 +62,28 @@ function ProductCard({ id }: { id: string }) {
   if (!p) return null;
 
   const msg = [
-    `*Welcome to Ghousia Dairy Food* 🌿`,
+    `Assalam-o-Alaikum! 🌿`,
     ``,
-    `Assalam-o-Alaikum! Mujhe yeh item chahiye:`,
+    `I would like to order from *Ghousia Dairy Food* (Other City Delivery).`,
     ``,
-    `• ${p.name}${p.price != null ? ` — ${formatPKR(p.price)}${p.unit ? ` (${p.unit})` : ""}` : ""}`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `🛒 *MY ORDER*`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `• *${p.name}*${p.price != null ? `  @${formatPKR(p.price)}${p.unit ? ` / ${p.unit}` : ""}` : ""}`,
+    `  Quantity: ___`,
     ``,
-    `📍 Mera address:`,
-    `📦 Quantity:`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📋 *DELIVERY DETAILS*`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📍 Full Address (City / Area):`,
+    `📞 Contact Number:`,
+    `🕐 Preferred Delivery Time:`,
     ``,
-    `—`,
-    `Agar koi customization chahiye toh seedha bata dein ya call kar lein. 😊`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `If you need gift packing, custom quantity, or any special request — please mention it here. We'll confirm availability and delivery charges shortly. 😊`,
     ``,
-    `Thank you for choosing Ghousia Dairy Food. We look forward to serving you! 🙏`,
+    `*Ghousia Dairy Food* | Pure Dairy · Fresh Mithai · Quality Bakers`,
+    `📞 0322-7302121 | Suraj Kund Road, Pull Thokar, Multan`,
   ].join("\n");
 
   return (
@@ -132,7 +141,7 @@ function LimitedMenuPage() {
             </div>
           </div>
           <a
-            href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food (Other City).")}
+            href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food (Other City). Kindly guide me.")}
             target="_blank" rel="noreferrer"
             className="ml-auto flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-white shrink-0 transition"
             style={{ background: "#25D366" }}
@@ -196,7 +205,7 @@ function LimitedMenuPage() {
             Contact us directly on WhatsApp.
           </p>
           <a
-            href={waLink("Assalam-o-Alaikum! I'd like to place a custom order from Ghousia Dairy Food (Other City).")}
+            href={waLink("Assalam-o-Alaikum! I'd like to place a custom order from Ghousia Dairy Food (Other City). Kindly guide me.")}
             target="_blank" rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition"
             style={{ background: "#25D366", boxShadow: "0 4px 16px rgba(37,211,102,0.4)" }}

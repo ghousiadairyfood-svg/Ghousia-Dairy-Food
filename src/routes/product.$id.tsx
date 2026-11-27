@@ -90,18 +90,28 @@ function ProductPage() {
 
   // Direct single-product WhatsApp order (no cart needed)
   const directOrderMsg = [
-    `*Welcome to Ghousia Dairy Food* 🌿`,
+    `Assalam-o-Alaikum! 🌿`,
     ``,
-    `Assalam-o-Alaikum! Mujhe yeh item chahiye:`,
+    `I would like to order from *Ghousia Dairy Food*.`,
     ``,
-    `• ${p.name}${p.price != null ? ` — ${formatPKR(p.price)}${p.unit ? ` (${p.unit})` : ""}` : ""}`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `🛒 *MY ORDER*`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `• *${p.name}*${p.price != null ? `  @${formatPKR(p.price)}${p.unit ? ` / ${p.unit}` : ""}` : ""}`,
+    `  Quantity: ___`,
     ``,
-    `📍 Address / Delivery details yahan likhein:`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📋 *DELIVERY DETAILS*`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `📍 Address:`,
+    `📞 Contact Number:`,
+    `🕐 Preferred Time:`,
     ``,
-    `—`,
-    `Agar aap apni marzi se order tayyar karwana chahte hain — koi cheez customize karni ho, quantity change karni ho, ya koi khas request ho — toh seedha is message par bata dein ya call kar lein. Hum khushi se madad karein ge. 😊`,
+    `━━━━━━━━━━━━━━━━━━`,
+    `If you have any special requests or changes, please let me know. Looking forward to it! 😊`,
     ``,
-    `Thank you for choosing Ghousia Dairy Food. We look forward to serving you! 🙏`,
+    `*Ghousia Dairy Food* | Pure Dairy · Fresh Mithai · Quality Bakers`,
+    `📞 0322-7302121 | Suraj Kund Road, Pull Thokar, Multan`,
   ].join("\n");
 
   const handleOrderNow = () => {

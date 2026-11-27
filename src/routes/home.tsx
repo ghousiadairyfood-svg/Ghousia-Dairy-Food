@@ -379,7 +379,7 @@ function HomePage() {
                   </div>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <a
-                      href={waLink("Hi, I'd like to place an order from Ghousia Dairy Food.")}
+                      href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.")}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-whatsapp text-white px-6 py-3 text-sm font-bold shadow hover:bg-whatsapp-dark transition"
@@ -410,7 +410,7 @@ function HomePage() {
               </div>
               <a
                 href={waLink(
-                  "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.",
+                  "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.",
                 )}
                 target="_blank"
                 rel="noreferrer"

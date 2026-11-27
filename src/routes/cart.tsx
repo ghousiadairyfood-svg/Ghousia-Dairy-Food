@@ -242,7 +242,7 @@ function CartPage() {
                   <div className="text-xs text-muted-foreground">{BRAND.hours}</div>
                 </div>
                 <a
-                  href={waLink("Assalam-o-Alaikum! I have a question about my order.")}
+                  href={waLink("Assalam-o-Alaikum! I have a question about my order from Ghousia Dairy Food. Kindly help me.")}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 text-xs font-semibold text-whatsapp hover:underline"

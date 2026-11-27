@@ -37,7 +37,7 @@ export function waLink(message: string, number = BRAND.whatsappPrimary) {
 
 export function openWhatsApp(message: string, number = BRAND.whatsappPrimary) {
   const links = whatsAppLinks(message, number);
-  const primary = isMobileWhatsAppDevice() ? links.waMe : links.waMe;
+  const primary = isMobileWhatsAppDevice() ? links.waMe : links.web;
   const fallback = links.waMe;
 
   const opened = window.open(primary, "_blank");

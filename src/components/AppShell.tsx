@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
+import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import {
   Home,
   BookOpen,
@@ -30,28 +30,39 @@ const navLinks = [
 ] as const;
 
 // ── Search bar with suggestions dropdown ──────────────────────────────
+// Fully self-contained: manages its own input state and navigates to /menu
+// when the user is on a different page.
 function SearchBar({
-  value,
-  onChange,
+  externalValue,
+  onExternalChange,
   onNavigate,
   className = "",
   inputClassName = "",
 }: {
-  value: string;
-  onChange: (v: string) => void;
+  externalValue?: string;
+  onExternalChange?: (v: string) => void;
   onNavigate?: () => void;
   className?: string;
   inputClassName?: string;
 }) {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  const isMenuPage = loc.pathname === "/menu";
+
+  // Controlled mode: when parent passes externalValue + onExternalChange
+  const isControlled = externalValue !== undefined && typeof onExternalChange === "function";
+
+  // Internal state used when not controlled (pages that don't track search themselves)
+  const [internalValue, setInternalValue] = useState("");
+  const value = isControlled ? externalValue : internalValue;
+
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const loc = useLocation();
 
   const suggestions =
     value.trim().length > 0
       ? PRODUCTS.filter((p) => {
           const q = value.toLowerCase();
-          // Match any word in the product name that starts with the query
           const words = p.name.toLowerCase().split(/\s+/);
           return (
             p.name.toLowerCase().includes(q) ||
@@ -61,7 +72,7 @@ function SearchBar({
         }).slice(0, 6)
       : [];
 
-  // Close on outside click
+  // Close dropdown on outside click
   useEffect(() => {
     function handler(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -70,35 +81,47 @@ function SearchBar({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  function handleChange(v: string) {
+    if (isControlled) {
+      onExternalChange(v);
+    } else {
+      setInternalValue(v);
+    }
+    setOpen(true);
+  }
+
+  function handleSelect() {
+    setOpen(false);
+    if (isControlled) {
+      onExternalChange("");
+    } else {
+      setInternalValue("");
+    }
+    onNavigate?.();
+  }
+
+  function handleSeeAll() {
+    setOpen(false);
+    if (!isMenuPage) {
+      navigate({ to: "/menu" });
+      onNavigate?.();
+    }
+    if (isControlled) {
+      onExternalChange("");
+    } else {
+      setInternalValue("");
+    }
+  }
+
   const categoryEmoji: Record<string, string> = {
     dairy: "🥛",
     icecream: "🍨",
     mithai: "🍬",
     bakery: "🍞",
-    pizza: "🍕",
-    zingers: "🍔",
-    wings: "🍗",
-    shawarma: "🌯",
-    fries: "🍟",
-    sandwiches: "🥪",
-    pasta: "🍝",
   };
 
-  // Per-product emoji overrides based on product id/name keywords
   function getProductEmoji(p: { id: string; name: string; category: string }): string {
     const n = p.name.toLowerCase();
-    const id = p.id.toLowerCase();
-    if (n.includes("pizza") || id.includes("pizza")) return "🍕";
-    if (n.includes("burger") || n.includes("zinger")) return "🍔";
-    if (n.includes("wing")) return "🍗";
-    if (n.includes("shawarma")) return "🌯";
-    if (n.includes("fries") || n.includes("fry")) return "🍟";
-    if (n.includes("sandwich")) return "🥪";
-    if (n.includes("pasta")) return "🍝";
-    if (n.includes("roll") || n.includes("wrap")) return "🌮";
-    if (n.includes("drink") || n.includes("cold")) return "🥤";
-    if (n.includes("nugget") || n.includes("crispy bite") || n.includes("chicken zone")) return "🍗";
-    if (n.includes("bread stick") || n.includes("cheesy bread")) return "🥖";
     if (n.includes("milk") || n.includes("doodh")) return "🥛";
     if (n.includes("yogurt") || n.includes("dahi")) return "🫙";
     if (n.includes("butter") || n.includes("makhan")) return "🧈";
@@ -112,11 +135,11 @@ function SearchBar({
     if (n.includes("laddu")) return "🔶";
     if (n.includes("kalakand") || n.includes("peda")) return "🍬";
     if (n.includes("qulfa") || n.includes("kulfi") || n.includes("ice cream")) return "🍨";
+    if (n.includes("sohan")) return "🟫";
     if (n.includes("egg")) return "🥚";
     if (n.includes("bread")) return "🍞";
     if (n.includes("biscuit")) return "🍪";
     if (n.includes("cake rusk") || n.includes("rusk")) return "🍰";
-    if (n.includes("sohan")) return "🟫";
     return categoryEmoji[p.category] ?? "🛒";
   }
 
@@ -125,19 +148,15 @@ function SearchBar({
       <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
       <input
         value={value}
-        onChange={(e) => {
-          onChange(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => {
-          if (!onChange && loc.pathname !== "/menu") {
-            window.location.href = "/menu";
-            return;
-          }
-          setOpen(true);
-        }}
+        onChange={(e) => handleChange(e.target.value)}
+        onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
-          if (e.key === "Escape") {
+          if (e.key === "Escape") setOpen(false);
+          if (e.key === "Enter" && value.trim()) {
+            if (!isMenuPage) {
+              navigate({ to: "/menu" });
+              onNavigate?.();
+            }
             setOpen(false);
           }
         }}
@@ -153,11 +172,7 @@ function SearchBar({
               key={p.id}
               to="/product/$id"
               params={{ id: p.id }}
-              onClick={() => {
-                setOpen(false);
-                onChange("");
-                onNavigate?.();
-              }}
+              onClick={handleSelect}
               className="flex items-center gap-3 px-4 py-2.5 hover:bg-secondary transition-colors"
             >
               <span className="text-base shrink-0">{getProductEmoji(p)}</span>
@@ -173,18 +188,15 @@ function SearchBar({
             </Link>
           ))}
           {value.trim().length > 0 && (
-            <Link
-              to="/menu"
-              onClick={() => {
-                setOpen(false);
-              }}
-              className="flex items-center gap-2 px-4 py-2.5 bg-brand/5 border-t border-border hover:bg-brand/10 transition-colors"
+            <button
+              onClick={handleSeeAll}
+              className="w-full flex items-center gap-2 px-4 py-2.5 bg-brand/5 border-t border-border hover:bg-brand/10 transition-colors"
             >
               <Search className="h-3.5 w-3.5 text-brand shrink-0" />
               <span className="text-xs font-semibold text-brand">
                 See all results for "{value}"
               </span>
-            </Link>
+            </button>
           )}
         </div>
       )}
@@ -207,6 +219,12 @@ export function AppShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => setCount(items.reduce((a, i) => a + i.qty, 0)), [items]);
+
+  // On the menu page, search is controlled externally (passed via props).
+  // On the home page (or any page that passes onSearch), we sync the SearchBar's
+  // internal typing back to the parent so it can show filtered results.
+  const isMenuPage = loc.pathname === "/menu";
+  const isControlled = typeof onSearch === "function";
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -260,8 +278,8 @@ export function AppShell({
 
             {/* Search bar — desktop only in header */}
             <SearchBar
-              value={search ?? ""}
-              onChange={(v) => onSearch?.(v)}
+              externalValue={isControlled ? (search ?? "") : undefined}
+              onExternalChange={isControlled ? onSearch : undefined}
               className="hidden lg:flex flex-1 max-w-sm xl:max-w-md ml-auto"
               inputClassName="h-9"
             />
@@ -269,7 +287,7 @@ export function AppShell({
             {/* WhatsApp CTA — desktop only */}
             <a
               href={waLink(
-                "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.",
+                "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.",
               )}
               target="_blank"
               rel="noreferrer"
@@ -305,8 +323,8 @@ export function AppShell({
           {/* Mobile search bar — below header top bar */}
           <div className="lg:hidden pb-2.5 pt-1">
             <SearchBar
-              value={search ?? ""}
-              onChange={(v) => onSearch?.(v)}
+              externalValue={isControlled ? (search ?? "") : undefined}
+              onExternalChange={isControlled ? onSearch : undefined}
               onNavigate={() => setMobileMenuOpen(false)}
               inputClassName="h-10"
             />
@@ -332,7 +350,7 @@ export function AppShell({
                 );
               })}
               <a
-                href={waLink("Assalam-o-Alaikum! I'd like to place an order.")}
+                href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.")}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-whatsapp text-white"
@@ -351,7 +369,7 @@ export function AppShell({
 
       {/* Floating WhatsApp — mobile only */}
       <a
-        href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.")}
+        href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.")}
         target="_blank"
         rel="noreferrer"
         aria-label="Order on WhatsApp"
@@ -449,7 +467,7 @@ export function SiteFooter() {
               <Facebook className="h-4 w-4" />
             </a>
             <a
-              href={waLink("Assalam-o-Alaikum! I'd like to place an order.")}
+              href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.")}
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
@@ -519,7 +537,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={waLink("Assalam-o-Alaikum!")}
+                href={waLink("Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.")}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 text-white/65 hover:text-gold transition group"

@@ -172,7 +172,7 @@ function InfoPage() {
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold text-sm text-foreground">{c.name}</div>
                       <div className="text-sm text-muted-foreground mt-0.5">
-                        0{c.phone.slice(1)}
+                        {c.phone.startsWith("0") ? c.phone : `0${c.phone}`}
                       </div>
                     </div>
                     <div className="flex gap-2 shrink-0">
@@ -185,7 +185,7 @@ function InfoPage() {
                       </a>
                       <a
                         href={waLink(
-                          "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.",
+                          "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.",
                           c.whatsapp,
                         )}
                         target="_blank"

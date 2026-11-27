@@ -1,6 +1,7 @@
 import desiGheeImg from "@/assets/desi-ghee.png";
 import iceCreamImg from "@/assets/ice-cream.png";
 import freshMilkImg from "@/assets/fresh-milk.png";
+import milkBottleImg from "@/assets/milk-bottle-gdf.jpg";
 import yogurtImg from "@/assets/yogurt-dahi.jpg";
 import butterImg from "@/assets/butter-makhan.png";
 import pureDesiGheeImg from "@/assets/pure-desi-ghee.png";
@@ -113,7 +114,7 @@ export const PRODUCTS: Product[] = [
     id: "milk-bottle",
     name: "Milk | دودھ کی ٹھنڈی بوتل",
     category: "icecream",
-    image: freshMilkImg,
+    image: milkBottleImg,
     description: "Pure chilled milk — fresh, cold and ready to drink.",
     price: 100,
     unit: "per bottle",
@@ -152,15 +153,6 @@ export const PRODUCTS: Product[] = [
     unit: "per kg",
   },
   {
-    id: "mix-mithai",
-    name: "Mix Mithai",
-    category: "mithai",
-    image: specialBarfiImg,
-    description: "An assortment of our best-selling mithai — perfect for gifting.",
-    price: 800,
-    unit: "per kg",
-  },
-  {
     id: "badam-pak",
     name: "Badam Pak",
     category: "mithai",
@@ -193,6 +185,15 @@ export const PRODUCTS: Product[] = [
     category: "mithai",
     image: rollBarfiImg,
     description: "Layered roll barfi with a beautiful swirl — great for gifting.",
+    price: 800,
+    unit: "per kg",
+  },
+  {
+    id: "mix-mithai",
+    name: "Mix Mithai",
+    category: "mithai",
+    image: specialBarfiImg,
+    description: "An assortment of our best-selling mithai — perfect for gifting.",
     price: 800,
     unit: "per kg",
   },

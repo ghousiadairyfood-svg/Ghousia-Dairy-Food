@@ -160,7 +160,7 @@ function LocationPage() {
                 </p>
                 <a
                   href={waLink(
-                    "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.",
+                    "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.",
                     "923227302121",
                   )}
                   target="_blank"
@@ -208,7 +208,7 @@ function LocationPage() {
             {/* Urdu CTA */}
             <a
               href={waLink(
-                "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food.",
+                "Assalam-o-Alaikum! I'd like to place an order from Ghousia Dairy Food. Kindly guide me.",
               )}
               target="_blank"
               rel="noreferrer"
